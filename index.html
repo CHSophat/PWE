@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar with Switch Button</title>
+ 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* Custom Styles */
+  
+       /* Custom Styles */
+       body {
+        font-family: 'Poppins', sans-serif;
+      background-color: #ffffff;
+      color: #333;
+    }
+    .navbar {
+      background-color: #efeeee; /* Light background */
+      border-bottom: 1px solid #ddd; /* Subtle border for separation */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    }
+    .navbar-brand h2 {
+      color: #1e3c72; /* Primary blue for brand text */
+      font-weight: 700;
+    }
+    .navbar-nav .nav-link {
+      color: #333 !important; /* Dark gray for nav links */
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #1e3c72 !important; /* Primary blue on hover */
+    }
+    body.dark-mode  .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    body.dark-mode  .nav-link:hover {
+      color: #4ecca3 !important;
+      transform: translateY(-3px);
+    }
+    
+    body.dark-mode #echoText {
+      color: #4ecca3; /* Bright green */
+    }
+    body.dark-mode #bayText {
+      color: #fff; /* White */
+    }
+    /* Switch Button */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 30px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 30px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #4ecca3; /* Bright green for active state */
+    }
+    input:checked + .slider:before {
+      transform: translateX(30px);
+    }
+    /* Dark Mode */
+    body.dark-mode {
+      background-color: #121212;
+      color: #fff;
+    }
+    body.dark-mode .navbar {
+      background: rgba(0, 0, 0, 0.7); 
+      backdrop-filter: blur(10px);
+    }
+    body.dark-mode .navbar-brand h2 {
+      color: #fff;
+    }
+    body.dark-mode .nav-link {
+      color: #fff !important;
+    }
+    
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <h2><span id="echoText">CH</span><span id="bayText">PHAT</span></h2>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+         <li class="nav-item">
+  <a class="nav-link" href="#">
+    <i class="bi bi-server me-1" style="color: #FF2D20;"></i>Laravel Projects
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="#">
+    <i class="fab fa-react text-info me-2"></i> React Projects
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="#contact">
+    <i class="bi bi-gear me-1" style="color: #6C757D;"></i>Implementation
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="#">
+    <i class="bi bi-diagram-3 me-1" style="color: #20C997;"></i>ER Diagram
+  </a>
+</li>
+        </ul>
+        <!-- Switch Button -->
+        <div class="form-check form-switch ms-3">
+          <label class="switch">
+            <input type="checkbox" id="modeSwitch">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+ <section class="hero position-relative">
+  <!-- Binary Code Animation Background -->
+  <div class="binary-animation">
+    <div class="binary-code"></div>
+    <div class="binary-code"></div>
+    <div class="binary-code"></div>
+    <div class="binary-code"></div>
+  </div>
+
+  <!-- Snowflakes -->
+  <div class="snowflakes">
+    <div class="snowflake"></div>
+    <div class="snowflake"></div>
+    <div class="snowflake"></div>
+    <div class="snowflake"></div>
+    <div class="snowflake"></div>
+    <div class="snowflake"></div>
+    <div class="snowflake"></div>
+    <div class="snowflake"></div>
+    <div class="snowflake"></div>
+    <div class="snowflake"></div>
+  </div>
+
+  <!-- Content -->
+ <div class="container position-relative z-index-1 text-center">
+  <!-- Rotating Tech Icons Container -->
+  <div class="icon-orbit-container">
+    <img src="/6093698977250788424_121.jpg" alt="Profile Picture" class="profile-image-static">
+    
+    <!-- Rotating Icons -->
+    <div class="rotating-icons">
+      <i class="fab fa-html5 text-danger"></i>
+      <i class="fab fa-css3-alt text-primary"></i>
+      <i class="fab fa-js-square text-warning"></i>
+      <i class="fab fa-react text-info"></i>
+      <i class="fab fa-node-js text-success"></i>
+      <i class="fab fa-python text-warning"></i>
+      <i class="fab fa-php text-primary"></i>
+      <i class="fab fa-git-alt text-dark"></i>
+    </div>
+  </div>
+  
+  <h1 class="display-4 fw-bold animate__animated animate__heartBeat glow-text" style="animation-duration: 2s;">
+    CHHUN SOPHAT
+    <i class="fas fa-code text-info ms-2"></i>
+  </h1>
+  
+  <p class="lead">
+    <i class="fas fa-laptop-code text-primary me-2"></i>
+    I'm a passionate developer, creating intuitive and user-friendly solutions. Explore my work and let's build something amazing together!
+  </p>
+  
+<a href="https://github.com/yourusername" target="_blank" class="btn btn-custom github-btn">
+  <i class="fab fa-github me-2"></i> View GitHub
+</a>
+
+<style>
+  .github-btn {
+    background: linear-gradient(45deg, #24292e, #3a424a);
+    color: white !important; /* Force white text */
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(36, 41, 46, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; /* Remove underline */
+  }
+  
+  .github-btn:hover {
+    background: linear-gradient(45deg, #3a424a, #24292e);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(36, 41, 46, 0.4);
+    color: white !important; /* Keep text white on hover */
+  }
+  
+  .github-btn i {
+    color: white; /* Icon color */
+    transition: all 0.3s ease;
+  }
+  
+  .github-btn:hover i {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
+  }
+</style>
+
+<!-- Font Awesome for GitHub icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Font Awesome for GitHub icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</div>
+
+<style>
+  /* Rotating Icons Container */
+  .icon-orbit-container {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 2rem;
+  }
+  
+  /* Static Profile Image */
+  .profile-image-static {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #1e3c72;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+  
+  /* Rotating Icons */
+  .rotating-icons {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: rotate 20s linear infinite;
+  }
+  
+  .rotating-icons i {
+    position: absolute;
+    font-size: 1.8rem;
+    left: 50%;
+    top: 50%;
+    transform-origin: 0 0;
+    transform: 
+      translate(-50%, -50%)
+      rotate(calc(360deg / 8 * var(--i)))
+      translate(100px)
+      rotate(calc(-360deg / 8 * var(--i)));
+    --i: 0;
+  }
+  
+  /* Position each icon */
+  .rotating-icons i:nth-child(1) { --i: 1; }
+  .rotating-icons i:nth-child(2) { --i: 2; }
+  .rotating-icons i:nth-child(3) { --i: 3; }
+  .rotating-icons i:nth-child(4) { --i: 4; }
+  .rotating-icons i:nth-child(5) { --i: 5; }
+  .rotating-icons i:nth-child(6) { --i: 6; }
+  .rotating-icons i:nth-child(7) { --i: 7; }
+  .rotating-icons i:nth-child(8) { --i: 8; }
+  
+  @keyframes rotate {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* Rest of your existing styles... */
+  .glow-text {
+    color: #1e3c72;
+    text-shadow: 0 0 10px rgba(30, 60, 114, 0.3);
+  }
+  
+  body.dark-mode .glow-text {
+    color: #4ecca3;
+    text-shadow: 0 0 10px #4ecca3;
+  }
+  
+  .btn-custom {
+    background: linear-gradient(45deg, #1e3c72, #2a5298);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+  }
+</style>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</section>
+
+<style>
+  /* Binary Code Animation */
+  .binary-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    opacity: 0.15;
+  }
+  
+  .binary-code {
+    position: absolute;
+    color: #4ecca3;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    white-space: nowrap;
+    animation: fall linear infinite;
+  }
+  
+  @keyframes fall {
+    to {
+      transform: translateY(100vh);
+    }
+  }
+  
+  /* Tech Icons */
+  .tech-icons {
+    margin-bottom: 1.5rem;
+  }
+  
+  .tech-icons i {
+    font-size: 2rem;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+  }
+  
+  .tech-icons i:hover {
+    transform: scale(1.2) rotate(15deg);
+    filter: drop-shadow(0 0 5px currentColor);
+  }
+  
+  /* Profile Image */
+  .profile-image {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #1e3c72;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin: 0 auto;
+    display: block;
+    transition: all 0.3s ease;
+  }
+  
+  .profile-image:hover {
+    transform: scale(1.05);
+    border-color: #4ecca3;
+    box-shadow: 0 0 20px rgba(78, 204, 163, 0.6);
+  }
+  
+  /* Glow Text */
+  .glow-text {
+    color: #1e3c72;
+    text-shadow: 0 0 10px rgba(30, 60, 114, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  body.dark-mode .glow-text {
+    color: #4ecca3;
+    text-shadow: 0 0 10px #4ecca3;
+  }
+  
+  /* Custom Button */
+  .btn-custom {
+    background: linear-gradient(45deg, #1e3c72, #2a5298);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+  }
+  
+  .btn-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(30, 60, 114, 0.4);
+    background: linear-gradient(45deg, #2a5298, #1e3c72);
+  }
+  
+  /* Snowflakes */
+  .snowflake {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+</style>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- JavaScript for binary animation -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Create binary code elements
+    const binaryContainer = document.querySelector('.binary-animation');
+    const binaryCount = 20;
+    
+    for (let i = 0; i < binaryCount; i++) {
+      const binary = document.createElement('div');
+      binary.className = 'binary-code';
+      binary.style.left = Math.random() * 100 + 'vw';
+      binary.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      binary.style.animationDelay = Math.random() * 5 + 's';
+      
+      // Generate random binary string
+      let binaryString = '';
+      for (let j = 0; j < 50; j++) {
+        binaryString += Math.round(Math.random()) + ' ';
+      }
+      binary.textContent = binaryString;
+      
+      binaryContainer.appendChild(binary);
+    }
+  });
+</script>
+  <style>
+    h1{
+      color:  #2a5298;
+    }
+    body.dark-mode .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), #2a5298);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    body.dark-mode .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    body.dark-mode .hero img {
+      width: 150px;
+      height: 150px;
+      margin-bottom: 20px;
+    }
+
+    body.dark-mode .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    body.dark-mode .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 30px;
+    }
+
+    body.dark-mode .hero .btn-custom {
+      background-color: #fff;
+      color: #1e3c72;
+      font-weight: 600;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    body.dark-mode .hero .btn-custom:hover {
+      background-color: #f0f0f0;
+      transform: translateY(-3px);
+    }
+
+    body.dark-mode .snowflakes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    body.dark-mode .snowflake {
+      position: absolute;
+      top: -10%;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      animation: snowfall linear infinite;
+    }
+
+    body.dark-mode .snowflake {
+      position: absolute;
+      top: -10%;
+      width: 10px;
+      height: 10px;
+      background: rgb(104, 110, 148);
+      border-radius: 50%;
+      animation: snowfall linear infinite;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(27, 95, 255, 0.915), #b5cbf0);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero img {
+      width: 150px;
+      height: 150px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 30px;
+    }
+
+    .hero .btn-custom {
+      background-color: #fff;
+      color: #1e3c72;
+      font-weight: 600;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    .hero .btn-custom:hover {
+      background-color: #f0f0f0;
+      transform: translateY(-3px);
+    }
+
+    .snowflakes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10%;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      animation: snowfall linear infinite;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+  </style>
+
+
+
+<section class="skills-section" data-aos="fade-up" data-aos-duration="1000">
+  <div class="container">
+    <h2 class="text-center mb-5">Programming Languages</h2>
+    <div class="row">
+      <!-- Left Column -->
+      <div class="col-md-6">
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fab fa-html5 text-danger me-2"></i>
+            <h4 class="d-inline">HTML</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-danger" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fab fa-css3-alt text-primary me-2"></i>
+            <h4 class="d-inline">CSS</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-primary" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Right Column -->
+      <div class="col-md-6">
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fab fa-js-square text-warning me-2"></i>
+            <h4 class="d-inline">JavaScript</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-warning" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fab fa-php text-purple me-2"></i>
+            <h4 class="d-inline">PHP</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-purple" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fas fa-database text-info me-2"></i>
+            <h4 class="d-inline">SQL</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-info" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills-section" data-aos="fade-up" data-aos-duration="1000">
+  <div class="container">
+    <h2 class="text-center mb-5">Frameworks & Libraries</h2>
+    <div class="row">
+      <!-- Left Column -->
+      <div class="col-md-6">
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fab fa-bootstrap text-purple me-2"></i>
+            <h4 class="d-inline">Bootstrap</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-purple" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fab fa-node-js text-success me-2"></i>
+            <h4 class="d-inline">Node.js</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fas fa-server text-danger me-2"></i>
+            <h4 class="d-inline">Nest.js</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-danger" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Right Column -->
+      <div class="col-md-6">
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fab fa-laravel text-danger me-2"></i>
+            <h4 class="d-inline">Laravel PHP</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-danger" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fab fa-react text-info me-2"></i>
+            <h4 class="d-inline">React.js</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-info" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fab fa-react text-info me-2"></i>
+            <h4 class="d-inline">React-Native</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-info" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+        <div class="skill-item" data-aos="zoom-in-up" data-aos-duration="1000">
+          <div class="skill-header">
+            <i class="fas fa-server text-success me-2"></i>
+            <h4 class="d-inline">Express</h4>
+          </div>
+          <div class="progress">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skill-item {
+    margin-bottom: 1.5rem;
+  }
+  .skill-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .progress {
+    height: 10px;
+    border-radius: 5px;
+  }
+  .bg-purple {
+    background-color: #6f42c1;
+  }
+  .text-purple {
+    color: #6f42c1;
+  }
+</style>
+ 
+<style>
+      
+      body.dark-mode  .skills-section {
+    background-color: #000; /* Black background */
+    padding: 6rem 0; /* Add padding for spacing */
+  }
+  body.dark-mode  .skills-section h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff; /* White text for contrast */
+  }
+  body.dark-mode .skill-item {
+    margin-bottom: 1.5rem;
+  }
+  body.dark-mode .skill-item h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #fff; /* White text for contrast */
+  }
+  body.dark-mode .progress {
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.2); /* Subtle background for progress bar */
+  }
+  body.dark-mode .progress-bar {
+    background-color: #4ecca3; /* Bright green for progress bar */
+    transition: width 0.5s ease-in-out;
+  }
+  body.dark-mode .progress-bar:hover {
+    background-color: #3aa888; /* Darker green on hover */
+  }
+
+  .skills-section {
+      background-color: #ffffff; /* Light background */
+      padding: 4rem 0; /* Add padding for spacing */
+      border-radius: 15px; /* Rounded corners for the section */
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    }
+    .skills-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1e3c72; /* Primary blue for headings */
+    }
+    .skill-item {
+      margin-bottom: 1.5rem;
+    }
+    .skill-item h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1e3c72; /* Primary blue for skill names */
+    }
+    .progress {
+      height: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #e5e7eb; /* Light gray for progress bar background */
+    }
+    .progress-bar {
+      background-color: #1e3c72; /* Primary blue for progress bar fill */
+      transition: width 0.5s ease-in-out;
+    }
+    .progress-bar:hover {
+      background-color: #2a5298; /* Darker blue on hover */
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .skills-section h2 {
+        font-size: 2rem;
+      }
+      .skill-item h4 {
+        font-size: 1rem;
+      }
+    }
+
+
+    
+   
+</style>
+
+<section class="dashboard-content container my-5 p-5">
+  <h2 class="text-center mb-5">Development Platform & Tools</h2>
+  <div class="row g-4">
+    <!-- Database Cards -->
+    <div class="col-md-4 col-sm-6" data-aos="zoom-in-up">
+      <div class="card h-100 p-4 text-center">
+        <i class="bi bi-database-fill text-primary" style="font-size: 2rem;"></i>
+        <h3 class="fw-bold mt-3">MongoDB</h3>
+        <p>NoSQL database for flexible, scalable data storage with Mongoose ODM.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6" data-aos="zoom-in-up">
+      <div class="card h-100 p-4 text-center">
+        <i class="bi bi-server text-success" style="font-size: 2rem;"></i>
+        <h3 class="fw-bold mt-3">PostgreSQL</h3>
+        <p>Powerful open-source relational database with advanced features.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6" data-aos="zoom-in-up">
+      <div class="card h-100 p-4 text-center">
+        <i class="bi bi-diagram-3 text-info" style="font-size: 2rem;"></i>
+        <h3 class="fw-bold mt-3">ERD Diagrams</h3>
+        <p>Visual database design and entity-relationship modeling tools.</p>
+      </div>
+    </div>
+
+    <!-- Development Tools -->
+    <div class="col-md-4 col-sm-6" data-aos="zoom-in-up">
+      <div class="card h-100 p-4 text-center">
+        <i class="bi bi-terminal-fill text-dark" style="font-size: 2rem;"></i>
+        <h3 class="fw-bold mt-3">Git Bash</h3>
+        <p>Command-line interface for version control and Unix commands on Windows.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6" data-aos="zoom-in-up">
+      <div class="card h-100 p-4 text-center">
+        <i class="bi bi-box-seam text-warning" style="font-size: 2rem;"></i>
+        <h3 class="fw-bold mt-3">Docker</h3>
+        <p>Containerization platform for building, shipping, and running applications.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6" data-aos="zoom-in-up">
+      <div class="card h-100 p-4 text-center">
+        <i class="bi bi-ubuntu text-danger" style="font-size: 2rem;"></i>
+        <h3 class="fw-bold mt-3">Ubuntu Server</h3>
+        <p>Linux server environment for deployment and production systems.</p>
+      </div>
+    </div>
+
+    <!-- Database Tools -->
+    <div class="col-md-4 col-sm-6" data-aos="zoom-in-up">
+      <div class="card h-100 p-4 text-center">
+        <i class="bi bi-plug-fill text-secondary" style="font-size: 2rem;"></i>
+        <h3 class="fw-bold mt-3">Postman API</h3>
+        <p>API development environment with testing and documentation features.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6" data-aos="zoom-in-up">
+      <div class="card h-100 p-4 text-center">
+        <i class="bi bi-braces text-primary" style="font-size: 2rem;"></i>
+        <h3 class="fw-bold mt-3">DBeaver</h3>
+        <p>Universal database tool for SQL databases with visual query builder.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-sm-6" data-aos="zoom-in-up">
+      <div class="card h-100 p-4 text-center">
+        <i class="bi bi-database text-success" style="font-size: 2rem;"></i>
+        <h3 class="fw-bold mt-3">MySQL Workbench</h3>
+        <p>Visual database design tool and administration console for MySQL.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+    body.dark-mode .dashboard-content {
+    background-color: #000; /* Black background */
+    padding: 6rem 0; /* Add padding for spacing */
+  }
+   h2{
+    color: #1e3c72;
+  }
+
+  body.dark-mode h2{
+    color: #ffffff;
+  }
+
+  body.dark-mode .card {
+    background: rgba(255, 255, 255, 0.1); /* Semi-transparent card background */
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1); /* Subtle glow effect */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  body.dark-mode  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 40px rgba(255, 255, 255, 0.2); /* Stronger glow on hover */
+  }
+  body.dark-mode .card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4ecca3; /* Bright green for headings */
+    margin-bottom: 1rem;
+  }
+  body.dark-mode .card p {
+    font-size: 1rem;
+    color: #ccc; /* Light gray for paragraph text */
+    line-height: 1.6;
+  }
+  body.dark-mode .card-icon {
+    font-size: 2rem;
+    color: #4ecca3; /* Bright green for icons */
+    margin-bottom: 1rem;
+  }
+
+   .dashboard-content {
+      background-color: #ffffff; /* Light background */
+      padding: 4rem 0; /* Add padding for spacing */
+      border-radius: 15px; /* Rounded corners for the section */
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    }
+    .card {
+      background: #ffffff; /* White card background */
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+    .card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e3c72; /* Primary blue for headings */
+      margin-bottom: 1rem;
+    }
+    .card p {
+      font-size: 1rem;
+      color: #666; /* Soft gray for paragraph text */
+      line-height: 1.6;
+    }
+    .card-icon {
+      font-size: 2rem;
+      color: #1e3c72; /* Primary blue for icons */
+      margin-bottom: 1rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .card h3 {
+        font-size: 1.2rem;
+      }
+      .card p {
+        font-size: 0.9rem;
+      }
+      .card-icon {
+        font-size: 1.5rem;
+      }
+    }
+    @media (max-width: 576px) {
+      .card {
+        padding: 1.5rem;
+      }
+    }
+
+  
+</style>
+
+
+
+
+<section class="dashboard-content container my-5 p-5" data-aos="zoom-in-up">
+  <div class="row gy-5">
+    <!-- Profile Section -->
+    <div class="col-md-4 text-center">
+      <img src="6091447177437104796_121.jpg" alt="Profile Picture" class="profile-image">
+      <style>
+         .profile-image {
+          width: 150px; /* Adjust size as needed */
+          height: 150px; /* Ensure it's a square for perfect circle */
+          object-fit: cover; /* Ensures the image fits within the circle */
+          border-radius: 50%; /* Makes the image circular */
+          border: 5px solid #1e3c72; /* Adds a blue frame */
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Adds a subtle shadow for depth */
+          margin: 0 auto; /* Centers the image */
+          display: block;
+        }
+      </style>
+      <h2 class="fw-bold">CHHUN SOPHAT</h2>
+      <p>Passionate Developer & Junior</p>
+    </div>
+    <!-- About Me Section -->
+    <div class="col-md-8">
+      <div class="about-me">
+        <h2>About Me</h2>
+        <p>
+          I'm CHHUN SOPHAT, a passionate developer and designer dedicated to creating modern, intuitive, and user-friendly solutions.
+          With expertise in HTML, CSS, JavaScript, and Bootstrap, I strive to deliver high-quality products tailored to meet your needs.
+          Explore my work and let's build something amazing together!
+        </p>
+        <h3 class="fw-bold mt-4">Skills</h3>
+        <ul class="skills-list">
+  <li class="mb-2">
+    <i class="bi bi-search me-2" style="color: #4e73df;"></i>Research
+  </li>
+  <li class="mb-2">
+    <i class="bi bi-file-earmark-text me-2" style="color: #1cc88a;"></i>Read Document
+  </li>
+  <li class="mb-2">
+    <i class="bi bi-puzzle me-2" style="color: #f6c23e;"></i>Problem Solving
+  </li>
+  <li class="mb-2">
+    <i class="bi bi-code-square me-2" style="color: #e74a3b;"></i>Config Code
+  </li>
+  <li class="mb-2">
+    <i class="bi bi-layout-wtf me-2" style="color: #36b9cc;"></i>Responsive Design
+  </li>
+  <li class="mb-2">
+    <i class="bi bi-speedometer2 me-2" style="color: #9b59b6;"></i>Optimize Code
+  </li>
+  <li class="mb-2">
+    <i class="bi bi-shield-lock me-2" style="color: #e67e22;"></i>Security Authentication
+  </li>
+  <li class="mb-2">
+    <i class="bi bi-database-check me-2" style="color: #2ecc71;"></i>Queries Solve
+  </li>
+</ul>
+
+<!-- Include Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+<style>
+  .skills-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .skills-list li {
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    background-color: rgba(255,255,255,0.1);
+  }
+  .skills-list li:hover {
+    transform: translateX(8px);
+    background-color: rgba(255,255,255,0.2);
+  }
+</style>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+
+body.dark-mode .dashboard-content {
+      background-color: #000; /* Black background */
+      padding: 4rem 0; /* Add padding for spacing */
+      border-radius: 15px; /* Rounded corners for the section */
+      box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1); /* Subtle shadow for depth */
+      color: #fff; /* White text for visibility */
+    }
+    body.dark-mode .about-me h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #4ecca3; /* Bright green for headings */
+      margin-bottom: 1.5rem;
+    }
+    body.dark-mode .about-me p {
+      font-size: 1rem;
+      color: #ccc; /* Light gray for paragraph text */
+      line-height: 1.6;
+    }
+    body.dark-mode .profile-image {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid #4ecca3; /* Bright green border */
+      margin-bottom: 1.5rem;
+    }
+    body.dark-mode .btn-custom {
+      background-color: #4ecca3; /* Bright green for buttons */
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      transition: background-color 0.3s ease;
+    }
+    body.dark-mode .btn-custom:hover {
+      background-color: #787777; /* Darker blue on hover */
+    }
+    body.dark-mode .skills-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    body.dark-mode .skills-list li {
+      background-color: #333; /* Dark gray background */
+      color: #fff; /* White text */
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+    }
+
+
+
+     .dashboard-content {
+      background-color: #ffffff; /* Light background */
+      padding: 4rem 0; /* Add padding for spacing */
+      border-radius: 15px; /* Rounded corners for the section */
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    }
+    .about-me h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e3c72; /* Primary blue for headings */
+      margin-bottom: 1.5rem;
+    }
+    .about-me p {
+      font-size: 1rem;
+      color: #666; /* Soft gray for paragraph text */
+      line-height: 1.6;
+    }
+    .profile-image {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid #1e3c72; /* Primary blue border */
+      margin-bottom: 1.5rem;
+    }
+    .btn-custom {
+      background-color: #1e3c72; /* Primary blue for buttons */
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      transition: background-color 0.3s ease;
+    }
+    .btn-custom:hover {
+      background-color: #2a5298; /* Darker blue on hover */
+    }
+    .skills-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .skills-list li {
+      background-color: #e5e7eb; /* Light gray background */
+      color: #333;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+    }
+</style>
+
+
+
+<style>
+    body.dark-mode .dashboard-content {
+      background-color: #000; /* Black background */
+      padding: 4rem 0; /* Add padding for spacing */
+      border-radius: 15px; /* Rounded corners for the section */
+      box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1); /* Subtle shadow for depth */
+      color: #fff; /* White text for visibility */
+    }
+    body.dark-mode .contact-me h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #4ecca3; /* Bright green for headings */
+      margin-bottom: 1.5rem;
+    }
+    body.dark-mode .contact-me p {
+      font-size: 1rem;
+      color: #ccc; /* Light gray for paragraph text */
+      line-height: 1.6;
+    }
+    body.dark-mode .social-links a {
+      font-size: 1.5rem;
+      color: #4ecca3; /* Bright green for social icons */
+      margin-right: 1rem;
+      transition: color 0.3s ease;
+    }
+    body.dark-mode .social-links a:hover {
+      color: #2a5298; /* Darker blue on hover */
+    }
+    body.dark-mode .card {
+      background-color: #111; /* Dark gray card background */
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+    }
+    body.dark-mode .card h2 {
+      color: #4ecca3; /* Bright green for card heading */
+    }
+    body.dark-mode .form-control {
+      background-color: #222; /* Dark input background */
+      border: 1px solid #444;
+      color: #fff; /* White text for inputs */
+    }
+    body.dark-mode .form-control:focus {
+      border-color: #4ecca3;
+      box-shadow: 0 0 5px rgba(78, 204, 163, 0.5);
+    }
+    body.dark-mode .btn-custom {
+      background-color: #4ecca3; /* Bright green for buttons */
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      transition: background-color 0.3s ease;
+    }
+
+    .dashboard-content {
+      background-color: #ffffff; /* Light background */
+      padding: 4rem 0; /* Add padding for spacing */
+      border-radius: 15px; /* Rounded corners for the section */
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    }
+    .contact-me h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e3c72; /* Primary blue for headings */
+      margin-bottom: 1.5rem;
+    }
+    .contact-me p {
+      font-size: 1rem;
+      color: #666; /* Soft gray for paragraph text */
+      line-height: 1.6;
+    }
+    .social-links a {
+      font-size: 1.5rem;
+      color: #1e3c72; /* Primary blue for social icons */
+      margin-right: 1rem;
+      transition: color 0.3s ease;
+    }
+    .social-links a:hover {
+      color: #2a5298; /* Darker blue on hover */
+    }
+    .btn-custom {
+      background-color: #1e3c72; /* Primary blue for buttons */
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      transition: background-color 0.3s ease;
+    }
+    .btn-custom:hover {
+      background-color: #2a5298; /* Darker blue on hover */
+    }
+    .form-control {
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      padding: 0.75rem;
+      transition: border-color 0.3s ease;
+    }
+    .form-control:focus {
+      border-color: #1e3c72;
+      box-shadow: 0 0 5px rgba(30, 60, 114, 0.5);
+    }
+</style>
+
+
+
+<footer class="text-light pt-5 pb-4" style="background-color: #2c3e50;">
+  <div class="container text-center text-md-start">
+    <div class="row g-4"> <!-- Added gutter spacing -->
+      
+      <!-- Education Section -->
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="footer-section">
+          <h6 class="text-uppercase fw-bold section-title">
+            <i class="bi bi-book me-2"></i>Studying at
+          </h6>
+          <hr class="section-divider">
+          <p class="d-flex align-items-center footer-item">
+            <i class="bi bi-building me-3"></i>
+            Royal University of Phnom Penh
+          </p>
+          <p class="d-flex align-items-center footer-item">
+            <i class="bi bi-laptop me-3"></i>
+            Department of Information Technology Engineering
+          </p>
+          <p class="d-flex align-items-center footer-item">
+            <i class="bi bi-calendar3 me-3"></i>
+            Year 2 Semester 1
+          </p>
+        </div>
+      </div>
+
+      <!-- Address Section -->
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="footer-section">
+          <h6 class="text-uppercase fw-bold section-title">
+            <i class="bi bi-geo-alt me-2"></i>Living
+          </h6>
+          <hr class="section-divider">
+          <p class="d-flex align-items-center footer-item">
+            <i class="bi bi-signpost me-3"></i>
+            Street 93
+          </p>
+          <p class="d-flex align-items-center footer-item">
+            <i class="bi bi-geo me-3"></i>
+            Phnom Penh
+          </p>
+          <p class="d-flex align-items-center footer-item">
+            <i class="bi bi-house me-3"></i>
+            Ruessey Koev
+          </p>
+        </div>
+      </div>
+
+      <!-- Social Links Section -->
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="footer-section">
+          <h6 class="text-uppercase fw-bold section-title">
+            <i class="bi bi-link-45deg me-2"></i>Quick Links
+          </h6>
+          <hr class="section-divider">
+          <p class="d-flex align-items-center footer-item">
+            <a href="#!" class="footer-link">
+              <i class="bi bi-facebook me-3"></i>Facebook
+            </a>
+          </p>
+          <p class="d-flex align-items-center footer-item">
+            <a href="#!" class="footer-link">
+              <i class="bi bi-instagram me-3"></i>Instagram
+            </a>
+          </p>
+          <p class="d-flex align-items-center footer-item">
+            <a href="#!" class="footer-link">
+              <i class="bi bi-telegram me-3"></i>Telegram
+            </a>
+          </p>
+          <p class="d-flex align-items-center footer-item">
+            <a href="https://github.com/yourusername" target="_blank" class="footer-link">
+              <i class="bi bi-github me-3"></i>GitHub
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-center pt-3 mt-4 border-top border-secondary">
+      <p class="mb-0">&copy; 2023 Chhun Sophat. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+<style>
+  /* Light Mode - Default */
+  footer {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #2c3e50;
+  }
+
+  .section-title {
+    color: #ecf0f1;
+  }
+
+  .section-divider {
+    background-color: #1e3c72;
+  }
+
+  .footer-item {
+    color: #bdc3c7;
+  }
+
+  .footer-item:hover {
+    color: #ecf0f1;
+  }
+
+  .footer-item i {
+    color: #3498db;
+  }
+
+  .footer-link {
+    color: #bdc3c7;
+  }
+
+  .footer-link:hover {
+    color: #3498db !important;
+  }
+
+  /* Dark Mode Overrides */
+  body.dark-mode footer {
+    background-color: #1a1a1a;
+    border-top: 1px solid #2d2d2d;
+  }
+
+  body.dark-mode .section-title {
+    color: #4ecca3;
+  }
+
+  body.dark-mode .section-divider {
+    background-color: #4ecca3;
+    opacity: 0.7;
+  }
+
+  body.dark-mode .footer-item {
+    color: #aaaaaa;
+  }
+
+  body.dark-mode .footer-item:hover {
+    color: #ffffff;
+  }
+
+  body.dark-mode .footer-item i {
+    color: #4ecca3;
+  }
+
+  body.dark-mode .footer-link {
+    color: #aaaaaa;
+  }
+
+  body.dark-mode .footer-link:hover {
+    color: #4ecca3 !important;
+  }
+
+  body.dark-mode .bi-facebook { color: #3b5998 !important; }
+  body.dark-mode .bi-instagram { color: #e4405f !important; }
+  body.dark-mode .bi-telegram { color: #0088cc !important; }
+  body.dark-mode .bi-github { color: #f5f5f5 !important; }
+
+  /* Common Styles */
+  .footer-section {
+    padding: 0 15px;
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    margin: 0 auto 1.5rem 0;
+  }
+
+  .footer-item {
+    margin-bottom: 0.8rem;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+  }
+
+  .footer-item i {
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    min-width: 25px;
+    text-align: center;
+  }
+
+  .footer-link {
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-link:hover {
+    text-decoration: none !important;
+  }
+
+  .footer-link i {
+    color: inherit;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 767.98px) {
+    .footer-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .section-divider {
+      margin: 0 auto 1.5rem;
+    }
+    
+    .footer-item {
+      justify-content: center;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 991.98px) {
+    .footer-section {
+      padding: 0 10px;
+    }
+    
+    .footer-item {
+      font-size: 0.9rem;
+    }
+  }
+</style>
+ 
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JavaScript for Switch Button -->
+  <script>
+    // Switch Button Logic
+    const switchButton = document.getElementById('modeSwitch');
+    const body = document.body;
+
+    // Check local storage for saved mode
+    if (localStorage.getItem('darkMode') === 'true') {
+      body.classList.add('dark-mode');
+      switchButton.checked = true;
+    }
+
+    // Toggle dark mode on switch click
+    switchButton.addEventListener('change', () => {
+      body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', body.classList.contains('dark-mode'));
+    });
+  </script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+   <!-- Initialize AOS -->
+   <script>
+     AOS.init();
+   </script>
+</body>
+</html>
